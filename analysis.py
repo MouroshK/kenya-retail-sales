@@ -92,7 +92,7 @@ print(f"Number of orders: {len(rows)}")
 print(f"Average Order Value: KES {total_revenue/len(rows):,.2f}")
 
 """
-QN.7 How many orders were paid with MPesa?
+QN.7 How many orders were paid with M-Pesa?
 """
 
 mpesa_count = 0
@@ -136,7 +136,7 @@ for row in rows:
 if top_order is not None:
    print(f"Top Order ID: {top_order['order_id']}")
    print(f"Customer: {top_order['customer_name']}")
-   print(f"Product: {top_order['product']}(Qty: {top_order["quantity"]})")
+   print(f"Product: {top_order['product']} (Qty: {top_order['quantity']})")
    print(f"Order Total: KES {max_total:,.2f}")
 
 
@@ -154,7 +154,7 @@ for row in rows:
    county = row["county"]
    order_per_county[county] = order_per_county.get(county, 0) + 1
 
-print(order_per_county)
+print("Orders per county:", order_per_county)
 
 """
 QN.11 Count the number of orders per payment method.
@@ -167,7 +167,7 @@ for row in rows:
     order_per_payment_method[payment_method] = order_per_payment_method.get(payment_method, 0) + 1
 
 
-print(order_per_payment_method)
+print("Orders per payment method:", order_per_payment_method)
 
 """
 
@@ -184,7 +184,7 @@ for row in rows:
 
    revenue_per_category[category] = revenue_per_category.get(category, 0.0) + (quantity * unit_price)
 
-print(revenue_per_category)
+print("Total revenue per category:", revenue_per_category)
 
 """
 QN.13 Which product was sold the most times (by number of orders)?
